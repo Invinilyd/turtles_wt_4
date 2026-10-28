@@ -1,0 +1,139 @@
+// Цвета из ЛР1
+$color-bg: #ffffff;
+$color-header: #f5f5f5;
+$color-text: #333333;
+$color-text-light: #666666;
+$color-primary: #21f336;
+$color-border: #7a4848;
+$card-colors: #f7ff5e, #ff4e4e, #3d3dff, #3ffd7e, #a233fd;
+
+
+$primary: $color-primary;
+$secondary: $color-text-light;
+$body-bg: $color-bg;
+$body-color: $color-text;
+$border-color: $color-border;
+$font-family-base: Arial, sans-serif;
+
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+  xxxl: 1600px
+);
+
+// Максимальная ширина контейнера на каждом брейкпоинте
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px,
+  xxxl: 1540px
+);
+
+
+@import "bootstrap/scss/bootstrap";
+
+
+@mixin card-style($bg-color, $border-color) {
+  background-color: $bg-color;
+  border: 2px solid $border-color;
+  border-radius: 12px;
+  overflow: hidden;              
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-title {              
+    color: darken($bg-color, 55%);
+  }
+
+  .card-text {                   
+    color: darken($bg-color, 45%);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .badge {                      
+    background-color: $border-color;
+    color: darken($bg-color, 65%);
+  }
+   .btn {
+      color: darken($bg-color, 55%);
+      border-color: darken($bg-color, 55%);
+
+      &:hover {
+      background-color: darken($bg-color, 55%);
+      color: $bg-color;
+      }
+   }
+}
+
+
+@for $i from 1 through 5 {
+  .row > .col:nth-child(5n + #{$i}) > .card {
+    @include card-style(
+      nth($card-colors, $i),
+      darken(nth($card-colors, $i), 15%)
+    );
+  }
+}
+
+
+.navbar {
+  background-color: $color-header;
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.social-link {
+  width: 32px;
+  height: 32px;
+  border: 1px solid $color-text;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+
+  &:hover {
+    background-color: $color-text;
+    color: white;
+  }
+}
+
+.term {
+  border-bottom: 1px dashed currentColor; 
+  cursor: help;                           
+}
+
+// Бесконечное вращение иконки загрузки
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.loading-icon {
+  display: inline-block;               
+  animation: spin 1s linear infinite;  
+}
+
+@include media-breakpoint-up(xxxl) {
+  .card-img-top {
+    height: 400px;
+  }
+}
