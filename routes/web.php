@@ -1,11 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
 use App\Http\Controllers\TurtleController;
 
+// Перенаправление с главной страницы на список черепах
+Route::redirect('/', '/turtles');
+
+// CRUD-маршруты для работы с черепахами
 Route::resource('turtles', TurtleController::class);

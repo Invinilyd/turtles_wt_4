@@ -11,7 +11,7 @@ use RuntimeException;
 
 class TurtleController extends Controller
 {
-    // Отображение списка черепах
+    // Отображение списка 
     public function index()
     {
         $turtles = Turtle::all();
@@ -38,7 +38,7 @@ class TurtleController extends Controller
             'discovery_date' => 'nullable|date',
         ]);
 
-        // Сохраняем изображение и получаем его путь
+        // Сохраняем изображение
         $validated['image'] = $this->storeResizedImage(
             $request->file('image')
         );
@@ -82,7 +82,7 @@ class TurtleController extends Controller
         // Запоминаем путь старого изображения
         $oldImage = $turtle->image;
 
-        // Убираем image из массива, чтобы не перезаписать его пустым значением
+        
         unset($validated['image']);
 
         // Если загружено новое изображение
@@ -94,7 +94,7 @@ class TurtleController extends Controller
 
         $turtle->update($validated);
 
-        // Удаляем старое изображение, если оно хранилось в нашей папке
+        // Удаляем старое изображение
         if (
             isset($validated['image']) &&
             $this->isManagedImage($oldImage)
@@ -107,10 +107,10 @@ class TurtleController extends Controller
             ->with('success', 'Данные черепахи обновлены!');
     }
 
-    // Мягкое удаление черепахи
+    // Мягкое удаление 
     public function destroy(Turtle $turtle)
     {
-        // Помечаем запись удалённой, но сохраняем её в базе данных
+        
         $turtle->delete();
 
         return redirect()
@@ -119,12 +119,12 @@ class TurtleController extends Controller
     }
 
     // Изменение размера и сохранение изображения
-    //xd
     private function storeResizedImage(UploadedFile $image): string
     {
         $mime = $image->getMimeType();
 
         $extensions = [
+            'image/jpg' => 'jpg',
             'image/jpeg' => 'jpg',
             'image/png' => 'png',
             'image/webp' => 'webp',
@@ -143,7 +143,7 @@ class TurtleController extends Controller
             throw new RuntimeException('Не удалось обработать изображение.');
         }
 
-        // Получаем исходные размеры
+        // исходные размеры
         $width = imagesx($source);
         $height = imagesy($source);
 
@@ -163,7 +163,7 @@ class TurtleController extends Controller
         // Создаём новое изображение
         $resized = imagecreatetruecolor($newWidth, $newHeight);
 
-        // Сохраняем прозрачность PNG и WebP
+        // сохранение прозрачности PNG и WebP
         imagealphablending($resized, false);
         imagesavealpha($resized, true);
 
@@ -199,7 +199,7 @@ class TurtleController extends Controller
         $extension = $extensions[$mime];
         $filename = Str::uuid() . '.' . $extension;
         $path = 'turtles/' . $filename;
-
+        
         // Сохраняем изображение в нужном формате
         ob_start();
 
