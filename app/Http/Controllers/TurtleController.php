@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Turtle;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -12,9 +13,13 @@ use RuntimeException;
 class TurtleController extends Controller
 {
     // Отображение списка 
-    public function index()
+    public function index(?User $user = null)
     {
-        $turtles = Turtle::all();
+        if ($user === null) {
+            $turtles = Turtle::all();
+        } else {
+            $turtles = $user->turtles;
+        }
 
         return view('turtles.index', compact('turtles'));
     }
