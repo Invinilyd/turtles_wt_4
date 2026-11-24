@@ -22,7 +22,13 @@ class Turtle extends Model
     {
         return [
             'discovery_date' => 'date',
+            'user_id' => 'integer',
         ];
+    }
+    // Получение владельца черепахи
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     // Мутатор для даты
