@@ -21,6 +21,6 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/auth.php';
 // Маршруты для работы с черепахами
 Route::resource('turtles', TurtleController::class);
-Route::get('/users/{user}/turtles', [TurtleController::class, 'index'])
+Route::get('/users/{user:name}/turtles', [TurtleController::class, 'index'])
     ->middleware('auth')
     ->name('users.turtles');
