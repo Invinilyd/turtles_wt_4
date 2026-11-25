@@ -30,10 +30,21 @@
                 Семейство черепах
             </a>
 
-            <a href="{{ route('turtles.create') }}"
-               class="btn btn-primary">
-                Загрузить
-            </a>
+            <div class="d-flex gap-2">
+
+                @auth
+                    <a href="{{ route('users.index') }}"
+                    class="btn btn-outline-primary">
+                        Пользователи
+                    </a>
+                @endauth
+
+                <a href="{{ route('turtles.create') }}"
+                class="btn btn-primary">
+                    Загрузить
+                </a>
+
+            </div>
 
         </div>
     </nav>

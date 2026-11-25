@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TurtleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,3 +29,8 @@ Route::resource('turtles', TurtleController::class);
 Route::get('/users/{user:name}/turtles', [TurtleController::class, 'index'])
     ->middleware('auth')
     ->name('users.turtles');
+
+// Просмотр списка пользователей
+Route::get('/users', [UserController::class, 'index'])
+    ->middleware('auth')
+    ->name('users.index');
