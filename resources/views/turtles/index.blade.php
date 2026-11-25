@@ -58,7 +58,7 @@
 
             <div class="col">
 
-                <div class="card h-100">
+                <div class="card h-100 {{ $turtle->trashed() ? 'opacity-50' : '' }}">
 
                     <!-- фото и категория -->
                     <div class="position-relative">
@@ -76,6 +76,11 @@
                         <span class="badge position-absolute top-0 start-0 m-2">
                             {{ $turtle->category }}
                         </span>
+                        @if($turtle->trashed())
+                            <span class="badge bg-danger text-white position-absolute top-0 end-0 m-2">
+                                Удалена
+                            </span>
+                        @endif
 
                     </div>
 
@@ -94,6 +99,7 @@
 
                         <!-- кнопки -->
                         <div class="mt-auto d-flex flex-column gap-2">
+                            @if(!$turtle->trashed())
 
                             
                             <button
@@ -132,6 +138,7 @@
                                 </button>
 
                             </form>
+                            @endif
 
                         </div>
 

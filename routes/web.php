@@ -19,8 +19,11 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
 // Маршруты для работы с черепахами
 Route::resource('turtles', TurtleController::class);
+
+// Просмотр черепах конкретного пользователя
 Route::get('/users/{user:name}/turtles', [TurtleController::class, 'index'])
     ->middleware('auth')
     ->name('users.turtles');

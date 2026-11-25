@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 class Turtle extends Model
 {
@@ -37,5 +38,38 @@ class Turtle extends Model
         $this->attributes['discovery_date'] = $value
             ? date('Y-m-d', strtotime($value))
             : null;
+    }
+
+    // Проверка аутентификации и прав доступа к объектам
+    protected static function booted()
+    {
+
+        static::creating(function ($turtle) {
+            if (!Auth::check()) {
+                abort(401);
+            }
+
+            $turtle->user_id = Auth::id();
+        });
+
+        static::updating(function ($turtle){
+            if (!Auth::check()) {
+                abort(401);
+            }
+
+            if (Auth::id() !== $turtle->user_id && !Auth::user()->is_admin) {
+                abort(403);
+            }
+        });
+
+        static::deleting(function ($turtle) {
+            if (!Auth::check()) {
+                abort(401);
+            }
+
+            if (Auth::id() !== $turtle->user_id && !Auth::user()->is_admin) {
+                abort(403);
+            }
+        });
     }
 }
