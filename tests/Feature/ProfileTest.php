@@ -61,6 +61,41 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
+    public function test_profile_rejects_another_users_name(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+
+        $this->actingAs($user)->patch('/profile', [
+            'name' => $other->name,
+            'email' => $user->email,
+        ])->assertSessionHasErrors(['name' => 'Это имя уже занято. Выберите другое имя.']);
+
+        $this->assertSame($user->name, $user->fresh()->name);
+    }
+
+    public function test_user_can_keep_their_name_and_open_their_catalog(): void
+    {
+        $user = User::factory()->create(['name' => 'Дарья Орлова']);
+
+        $this->actingAs($user)->patch('/profile', [
+            'name' => $user->name,
+            'email' => 'updated@example.test',
+        ])->assertSessionHasNoErrors()->assertRedirect('/profile');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'name' => 'Дарья Орлова',
+            'email' => 'updated@example.test',
+        ]);
+
+        $url = route('users.turtles', ['user' => $user->name]);
+        $this->assertSame('/users/Дарья Орлова/turtles', rawurldecode(parse_url($url, PHP_URL_PATH)));
+        $this->get('/turtles')->assertOk()->assertSee('href="'.e($url).'"', false);
+        $this->get($url)->assertOk()->assertViewHas('user', fn (User $owner) => $owner->is($user))
+            ->assertSeeText('Мои черепахи');
+    }
+
     public function test_user_can_delete_their_account(): void
     {
         $user = User::factory()->create();

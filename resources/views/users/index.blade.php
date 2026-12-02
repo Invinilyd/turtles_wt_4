@@ -7,9 +7,12 @@
     <title>Список пользователей</title>
 
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/turtle-navigation.css') }}">
 </head>
 
 <body>
+
+@include('layouts.navigation')
 
 <main class="container my-4">
 

@@ -6,8 +6,11 @@
     <title>{{ isset($turtle) ? 'Редактирование черепахи' : 'Добавление черепахи' }}</title>
 
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/turtle-navigation.css') }}">
 </head>
 <body>
+
+@include('layouts.navigation')
 
 <div class="container mt-5">
 

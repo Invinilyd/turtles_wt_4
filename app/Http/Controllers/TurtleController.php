@@ -28,7 +28,7 @@ class TurtleController extends Controller
             $turtles = $user->turtles;
         }
 
-        return view('turtles.index', compact('turtles'));
+        return view('turtles.index', compact('turtles', 'user'));
     }
 
     // Открытие формы добавления

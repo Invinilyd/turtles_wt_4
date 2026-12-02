@@ -7,54 +7,27 @@
     <title>Семейство черепах</title>
 
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/turtle-navigation.css') }}">
 </head>
 
 <body>
 
 
-<header>
-    <nav class="navbar border-bottom">
-        <div class="container">
-
-            <a class="navbar-brand d-flex align-items-center"
-               href="{{ route('turtles.index') }}">
-
-                <img
-                    src="https://i.pinimg.com/1200x/05/41/6a/05416a22d07ebe44bc3df28d33651bdf.jpg"
-                    alt="Логотип"
-                    width="60"
-                    height="40"
-                    class="navbar-logo me-2 rounded"
-                >
-
-                Семейство черепах
-            </a>
-
-            <div class="d-flex gap-2">
-
-                @auth
-                    <a href="{{ route('users.index') }}"
-                    class="btn btn-outline-primary">
-                        Пользователи
-                    </a>
-
-                    <a href="{{ route('turtles.create') }}"
-                    class="btn btn-primary">
-                        Загрузить
-                    </a>
-                @endauth
-
-            </div>
-
-        </div>
-    </nav>
-</header>
+@include('layouts.navigation')
 
 
 
 <main class="container my-4">
 
-    <h1 class="mb-4">Представители семейства</h1>
+    <h1 class="mb-4">
+        @if ($user === null)
+            Представители семейства
+        @elseif ($user->is(auth()->user()))
+            Мои черепахи
+        @else
+            Черепахи пользователя {{ $user->name }}
+        @endif
+    </h1>
 
     @if(session('success'))
         <div class="alert alert-success">
