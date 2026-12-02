@@ -9,7 +9,9 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use RuntimeException;
+
 
 class TurtleController extends Controller
 {
@@ -73,12 +75,16 @@ class TurtleController extends Controller
     // Открытие формы редактирования
     public function edit(Turtle $turtle)
     {
+        Gate::authorize('modify-object', $turtle);
+
         return view('turtles.form', compact('turtle'));
     }
 
     // Сохранение изменений
     public function update(Request $request, Turtle $turtle)
     {
+        Gate::authorize('modify-object', $turtle);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'latin_name' => 'required|string|max:255',
@@ -117,10 +123,11 @@ class TurtleController extends Controller
             ->with('success', 'Данные черепахи обновлены!');
     }
 
-    // Мягкое удаление 
+    // Мягкое удаление
     public function destroy(Turtle $turtle)
     {
-        
+        Gate::authorize('modify-object', $turtle);
+
         $turtle->delete();
 
         return redirect()
@@ -131,13 +138,7 @@ class TurtleController extends Controller
     // Восстановление мягко удалённой черепахи
     public function restore(Request $request, int $id)
     {
-        if (!Auth::check()) {
-            abort(401);
-        }
-
-        if (!Auth::user()->is_admin) {
-            abort(403);
-        }
+        Gate::authorize('admin-only');
 
         $turtle = Turtle::onlyTrashed()->findOrFail($id);
 
@@ -151,13 +152,7 @@ class TurtleController extends Controller
     // Окончательное удаление черепахи
     public function purge(Request $request, int $id)
     {
-        if (!Auth::check()) {
-            abort(401);
-        }
-
-        if (!Auth::user()->is_admin) {
-            abort(403);
-        }
+        Gate::authorize('admin-only');
 
         $turtle = Turtle::onlyTrashed()->findOrFail($id);
 

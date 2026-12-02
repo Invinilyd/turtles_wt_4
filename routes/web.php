@@ -23,7 +23,13 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/auth.php';
 
 // Маршруты для работы с черепахами
-Route::resource('turtles', TurtleController::class);
+Route::resource('turtles', TurtleController::class)
+    ->only(['create', 'store', 'edit', 'update', 'destroy'])
+    ->middleware('auth');
+
+// Общедоступный каталог и просмотр черепахи
+Route::resource('turtles', TurtleController::class)
+    ->only(['index', 'show']);
 
 // Просмотр черепах конкретного пользователя
 Route::get('/users/{user:name}/turtles', [TurtleController::class, 'index'])
@@ -37,10 +43,10 @@ Route::get('/users', [UserController::class, 'index'])
 
 // Восстановление удалённой черепахи
 Route::post('/turtles/{id}/restore', [TurtleController::class, 'restore'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:admin-only'])
     ->name('turtles.restore');
 
 // Окончательное удаление черепахи
 Route::post('/turtles/{id}/purge', [TurtleController::class, 'purge'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:admin-only'])
     ->name('turtles.purge');

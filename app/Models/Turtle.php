@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class Turtle extends Model
 {
@@ -70,6 +71,15 @@ class Turtle extends Model
             if (Auth::id() !== $turtle->user_id && !Auth::user()->is_admin) {
                 abort(403);
             }
+        });
+
+        // Восстановление и окончательное удаление доступны только администратору
+        static::restoring(function () {
+            Gate::authorize('admin-only');
+        });
+
+        static::forceDeleting(function () {
+            Gate::authorize('admin-only');
         });
     }
 }

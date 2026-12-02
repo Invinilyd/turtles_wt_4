@@ -37,12 +37,12 @@
                     class="btn btn-outline-primary">
                         Пользователи
                     </a>
-                @endauth
 
-                <a href="{{ route('turtles.create') }}"
-                class="btn btn-primary">
-                    Загрузить
-                </a>
+                    <a href="{{ route('turtles.create') }}"
+                    class="btn btn-primary">
+                        Загрузить
+                    </a>
+                @endauth
 
             </div>
 
@@ -115,78 +115,78 @@
                         <!-- кнопки -->
                         <div class="mt-auto d-flex flex-column gap-2">
                             @if(!$turtle->trashed())
-
-                            
-                            <button
-                                type="button"
-                                class="btn btn-outline-primary"
-                                data-bs-toggle="modal"
-                                data-bs-target="#turtleModal"
-                                data-url="{{ route('turtles.show', $turtle) }}"
-                            >
-                                Подробнее
-                            </button>
-
-                            <!-- редактировать -->
-                            <a
-                                href="{{ route('turtles.edit', $turtle) }}"
-                                class="btn btn-outline-primary"
-                            >
-                                Редактировать
-                            </a>
-
-                            <!-- удалить -->
-                            <form
-                                action="{{ route('turtles.destroy', $turtle) }}"
-                                method="POST"
-                                onsubmit="return confirm('Вы действительно хотите удалить эту черепаху?')"
-                            >
-
-                                @csrf
-                                @method('DELETE')
-
                                 <button
-                                    type="submit"
-                                    class="btn btn-outline-primary w-100"
+                                    type="button"
+                                    class="btn btn-outline-primary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#turtleModal"
+                                    data-url="{{ route('turtles.show', $turtle) }}"
                                 >
-                                    Удалить
+                                    Подробнее
                                 </button>
 
-                                                        </form>
-
-                            @elseif(Auth::check() && Auth::user()->is_admin)
-
-                                <!-- Восстановление -->
-                                <form
-                                    action="{{ route('turtles.restore', $turtle->id) }}"
-                                    method="POST"
-                                >
-                                    @csrf
-
-                                    <button
-                                        type="submit"
-                                        class="btn btn-success w-100"
+                                @can('modify-object', $turtle)
+                                    <!-- редактировать -->
+                                    <a
+                                        href="{{ route('turtles.edit', $turtle) }}"
+                                        class="btn btn-outline-primary"
                                     >
-                                        Восстановить
-                                    </button>
-                                </form>
+                                        Редактировать
+                                    </a>
 
-                                <!-- Окончательное удаление -->
-                                <form
-                                    action="{{ route('turtles.purge', $turtle->id) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Удалить черепаху навсегда? Восстановление будет невозможно.')"
-                                >
-                                    @csrf
-
-                                    <button
-                                        type="submit"
-                                        class="btn btn-danger w-100"
+                                    <!-- удалить -->
+                                    <form
+                                        action="{{ route('turtles.destroy', $turtle) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Вы действительно хотите удалить эту черепаху?')"
                                     >
-                                        Удалить навсегда
-                                    </button>
-                                </form>
 
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-outline-primary w-100"
+                                        >
+                                            Удалить
+                                        </button>
+
+                                    </form>
+                                @endcan
+                            @else
+                                @can('admin-only')
+                                    <!-- Восстановление -->
+                                    <form
+                                        action="{{ route('turtles.restore', $turtle->id) }}"
+                                        method="POST"
+                                    >
+                                        @csrf
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-success w-100"
+                                        >
+                                            Восстановить
+                                        </button>
+                                    </form>
+
+                                    <!-- Окончательное удаление -->
+                                    <form
+                                        action="{{ route('turtles.purge', $turtle->id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Удалить черепаху навсегда? Восстановление будет невозможно.')"
+                                    >
+                                        @csrf
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-danger w-100"
+                                        >
+                                            Удалить навсегда
+                                        </button>
+                                    </form>
+
+                                @endcan
                             @endif
 
                         </div>
