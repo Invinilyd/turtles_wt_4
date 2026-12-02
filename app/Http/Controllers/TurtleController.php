@@ -8,15 +8,20 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
 use RuntimeException;
 
 class TurtleController extends Controller
 {
-    // Отображение списка 
+    // Отображение списка
     public function index(?User $user = null)
     {
         if ($user === null) {
-            $turtles = Turtle::all();
+            if (Auth::check() && Auth::user()->is_admin) {
+                $turtles = Turtle::withTrashed()->get();
+            } else {
+                $turtles = Turtle::all();
+            }
         } else {
             $turtles = $user->turtles;
         }
@@ -123,6 +128,51 @@ class TurtleController extends Controller
             ->with('success', 'Черепаха успешно удалена!');
     }
 
+    // Восстановление мягко удалённой черепахи
+    public function restore(Request $request, int $id)
+    {
+        if (!Auth::check()) {
+            abort(401);
+        }
+
+        if (!Auth::user()->is_admin) {
+            abort(403);
+        }
+
+        $turtle = Turtle::onlyTrashed()->findOrFail($id);
+
+        $turtle->restore();
+
+        return redirect()
+            ->route('turtles.index')
+            ->with('success', 'Черепаха успешно восстановлена!');
+    }
+
+    // Окончательное удаление черепахи
+    public function purge(Request $request, int $id)
+    {
+        if (!Auth::check()) {
+            abort(401);
+        }
+
+        if (!Auth::user()->is_admin) {
+            abort(403);
+        }
+
+        $turtle = Turtle::onlyTrashed()->findOrFail($id);
+
+        $image = $turtle->image;
+
+        $turtle->forceDelete();
+
+        if ($this->isManagedImage($image)) {
+            Storage::disk('public')->delete($image);
+        }
+
+        return redirect()
+            ->route('turtles.index')
+            ->with('success', 'Черепаха окончательно удалена!');
+    }
     // Изменение размера и сохранение изображения
     private function storeResizedImage(UploadedFile $image): string
     {

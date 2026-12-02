@@ -34,3 +34,13 @@ Route::get('/users/{user:name}/turtles', [TurtleController::class, 'index'])
 Route::get('/users', [UserController::class, 'index'])
     ->middleware('auth')
     ->name('users.index');
+
+// Восстановление удалённой черепахи
+Route::post('/turtles/{id}/restore', [TurtleController::class, 'restore'])
+    ->middleware('auth')
+    ->name('turtles.restore');
+
+// Окончательное удаление черепахи
+Route::post('/turtles/{id}/purge', [TurtleController::class, 'purge'])
+    ->middleware('auth')
+    ->name('turtles.purge');

@@ -103,6 +103,10 @@
                             {{ $turtle->name }}
                         </h5>
 
+                        <p class="text-muted small mb-2">
+                            Владелец: {{ $turtle->user?->name ?? 'Не указан' }}
+                        </p>
+
                         <p class="card-text">
                             {{ $turtle->short_description }}
                         </p>
@@ -148,7 +152,41 @@
                                     Удалить
                                 </button>
 
-                            </form>
+                                                        </form>
+
+                            @elseif(Auth::check() && Auth::user()->is_admin)
+
+                                <!-- Восстановление -->
+                                <form
+                                    action="{{ route('turtles.restore', $turtle->id) }}"
+                                    method="POST"
+                                >
+                                    @csrf
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-success w-100"
+                                    >
+                                        Восстановить
+                                    </button>
+                                </form>
+
+                                <!-- Окончательное удаление -->
+                                <form
+                                    action="{{ route('turtles.purge', $turtle->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Удалить черепаху навсегда? Восстановление будет невозможно.')"
+                                >
+                                    @csrf
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger w-100"
+                                    >
+                                        Удалить навсегда
+                                    </button>
+                                </form>
+
                             @endif
 
                         </div>
