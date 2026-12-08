@@ -23,6 +23,10 @@
 
     <h1 class="mb-4">Список пользователей</h1>
 
+    @if (session('success'))
+        <p class="alert alert-success" role="status">{{ session('success') }}</p>
+    @endif
+
     <div class="table-responsive">
 
         <table class="table table-bordered table-hover align-middle">
@@ -33,6 +37,7 @@
                     <th>Имя пользователя</th>
                     <th>Роль</th>
                     <th>Черепахи</th>
+                    <th>Дружба</th>
                 </tr>
             </thead>
 
@@ -59,12 +64,28 @@
                                 Посмотреть черепах
                             </a>
                         </td>
+                        <td>
+                            @if ($user->is(auth()->user()))
+                                Вы
+                            @else
+                                @php($isFriend = $friendIds->has($user->id))
+                                @if ($isFriend)
+                                    <span class="badge bg-success mb-1">В друзьях</span>
+                                @endif
+                                <form method="POST" action="{{ route($isFriend ? 'users.unfriend' : 'users.befriend', ['user' => $user->name]) }}">
+                                    @csrf
+                                    <button class="btn btn-outline-primary" type="submit">
+                                        {{ $isFriend ? 'Удалить из друзей' : 'Добавить в друзья' }}
+                                    </button>
+                                </form>
+                            @endif
+                        </td>
                     </tr>
 
                 @empty
 
                     <tr>
-                        <td colspan="4">
+                        <td colspan="5">
                             Пользователи отсутствуют.
                         </td>
                     </tr>

@@ -46,6 +46,12 @@ Route::get('/users/{user:name}/turtles', [TurtleController::class, 'index'])
     ->middleware('auth')
     ->name('users.turtles');
 
+Route::middleware('auth')->prefix('users/{user:name}')->name('users.')->group(function () {
+    Route::post('/befriend', [UserController::class, 'befriend'])->name('befriend');
+    Route::post('/unfriend', [UserController::class, 'unfriend'])->name('unfriend');
+    Route::get('/feed', [UserController::class, 'feed'])->name('feed');
+});
+
 // Просмотр списка пользователей
 Route::get('/users', [UserController::class, 'index'])
     ->middleware('auth')

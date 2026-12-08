@@ -10,6 +10,7 @@
                 <a href="{{ route('register') }}">Регистрация</a>
             @else
                 <a href="{{ route('users.turtles', ['user' => auth()->user()->name]) }}">Мои черепахи</a>
+                <a href="{{ route('users.feed', ['user' => auth()->user()->name]) }}">Моя лента</a>
                 <a href="{{ route('users.index') }}">Пользователи</a>
                 <a href="{{ route('turtles.create') }}">Загрузить</a>
                 <details>

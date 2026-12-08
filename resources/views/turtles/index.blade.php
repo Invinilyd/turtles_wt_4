@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Семейство черепах</title>
+    <title>{{ ($isFeed ?? false) ? 'Моя лента' : 'Семейство черепах' }}</title>
 
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/turtle-navigation.css') }}">
@@ -20,7 +20,9 @@
 <main class="container my-4">
 
     <h1 class="mb-4">
-        @if ($user === null)
+        @if ($isFeed ?? false)
+            Моя лента
+        @elseif ($user === null)
             Представители семейства
         @elseif ($user->is(auth()->user()))
             Мои черепахи
@@ -177,7 +179,7 @@
         @empty
 
             <div class="col-12">
-                <p>Пока черепах нет.</p>
+                <p>{{ ($isFeed ?? false) ? 'В вашей ленте пока нет черепах. Добавьте пользователей в друзья, чтобы видеть их записи' : 'Пока черепах нет.' }}</p>
             </div>
 
         @endforelse
