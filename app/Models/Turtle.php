@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -81,5 +82,10 @@ class Turtle extends Model
         static::forceDeleting(function () {
             Gate::authorize('admin-only');
         });
+    }
+
+    public function habitats(): HasMany
+    {
+        return $this->hasMany(Habitat::class);
     }
 }
