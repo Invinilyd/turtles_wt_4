@@ -98,8 +98,12 @@
                                     Подробнее
                                 </button>
 
+                                <a href="{{ route('habitats.index', $turtle) }}" class="btn btn-outline-primary">
+                                    Места обитания
+                                </a>
+
                                 @can('modify-object', $turtle)
-                                    <!-- редактировать -->
+                                    
                                     <a
                                         href="{{ route('turtles.edit', $turtle) }}"
                                         class="btn btn-outline-primary"
@@ -107,7 +111,7 @@
                                         Редактировать
                                     </a>
 
-                                    <!-- удалить -->
+                                    
                                     <form
                                         action="{{ route('turtles.destroy', $turtle) }}"
                                         method="POST"
@@ -128,7 +132,7 @@
                                 @endcan
                             @else
                                 @can('admin-only')
-                                    <!-- Восстановление -->
+                                    
                                     <form
                                         action="{{ route('turtles.restore', $turtle->id) }}"
                                         method="POST"
@@ -143,7 +147,7 @@
                                         </button>
                                     </form>
 
-                                    <!-- Окончательное удаление -->
+                                    
                                     <form
                                         action="{{ route('turtles.purge', $turtle->id) }}"
                                         method="POST"

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\HabitatController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TurtleController;
 use App\Http\Controllers\UserController;
@@ -30,6 +31,15 @@ Route::resource('turtles', TurtleController::class)
 // Общедоступный каталог и просмотр черепахи
 Route::resource('turtles', TurtleController::class)
     ->only(['index', 'show']);
+
+// Места обитания выбранной черепахи
+Route::prefix('turtles/{turtle}/habitats')->name('habitats.')->controller(HabitatController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::middleware('auth')->group(function () {
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+    });
+});
 
 // Просмотр черепах конкретного пользователя
 Route::get('/users/{user:name}/turtles', [TurtleController::class, 'index'])
